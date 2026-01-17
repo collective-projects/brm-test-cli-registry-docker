@@ -1,0 +1,52 @@
+# Executables
+target/
+
+# Test data
+data/
+testdata/blocking/*.dat
+
+# Go build artifacts
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool
+*.out
+coverage.html
+
+# Go workspace file
+go.work
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.directory
+
+# Logs and temporary files
+*.log
+logs/
+testdata/
+temp/
+tmp/
+data/
+
+## output binaries
+bin/
+brm-test-cli-registry-docker
