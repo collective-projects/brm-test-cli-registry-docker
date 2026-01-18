@@ -39,7 +39,8 @@ if podman ps --format "{{.Names}}" | grep -q "$REGISTRY_NAME"; then
     echo "Registry already running."
 else
     # We use -d for detached, -p to bind port
-    podman run -d -p ${REGISTRY_PORT}:5000 --name "$REGISTRY_NAME" registry:2 > /dev/null
+    ## NOTE: Image deletion still does not work; requires running the garbage collector after deletions? ...
+    podman run -d -p ${REGISTRY_PORT}:5000 --name "$REGISTRY_NAME" -e REGISTRY_STORAGE_DELETE_ENABLED=true registry:2 > /dev/null
     
     # Give it a moment to wake up
     echo "Waiting for registry to be ready..."
